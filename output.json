@@ -1,0 +1,153 @@
+{
+  "total_files": 9,
+  "total_functions": 9,
+  "total_classes": 1,
+  "total_lines": 147,
+  "files": [
+    {
+      "file": "devpilot\\__init__.py",
+      "lines": 0,
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "error": null
+    },
+    {
+      "file": "devpilot\\analyzer.py",
+      "lines": 43,
+      "functions": [
+        {
+          "name": "analyze_file",
+          "line_start": 4,
+          "line_end": 43
+        }
+      ],
+      "classes": [],
+      "imports": [
+        "ast",
+        "pathlib"
+      ],
+      "error": null
+    },
+    {
+      "file": "devpilot\\report.py",
+      "lines": 32,
+      "functions": [
+        {
+          "name": "build_report",
+          "line_start": 1,
+          "line_end": 9
+        },
+        {
+          "name": "build_tree",
+          "line_start": 11,
+          "line_end": 16
+        },
+        {
+          "name": "print_report",
+          "line_start": 18,
+          "line_end": 32
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "error": null
+    },
+    {
+      "file": "devpilot\\scanner.py",
+      "lines": 21,
+      "functions": [
+        {
+          "name": "find_python_files",
+          "line_start": 10,
+          "line_end": 21
+        }
+      ],
+      "classes": [],
+      "imports": [
+        "pathlib"
+      ],
+      "error": null
+    },
+    {
+      "file": "main.py",
+      "lines": 35,
+      "functions": [
+        {
+          "name": "main",
+          "line_start": 10,
+          "line_end": 31
+        }
+      ],
+      "classes": [],
+      "imports": [
+        "argparse",
+        "json",
+        "pathlib",
+        "devpilot.scanner",
+        "devpilot.analyzer",
+        "devpilot.report"
+      ],
+      "error": null
+    },
+    {
+      "file": "tests\\sample.py",
+      "lines": 16,
+      "functions": [
+        {
+          "name": "add",
+          "line_start": 6,
+          "line_end": 7
+        },
+        {
+          "name": "greet",
+          "line_start": 10,
+          "line_end": 11
+        },
+        {
+          "name": "multiply",
+          "line_start": 15,
+          "line_end": 16
+        }
+      ],
+      "classes": [
+        {
+          "name": "Calculator",
+          "line_start": 14,
+          "line_end": 16
+        }
+      ],
+      "imports": [
+        "os",
+        "sys",
+        "pathlib"
+      ],
+      "error": null
+    },
+    {
+      "file": "tests\\test_analyzer.py",
+      "lines": 0,
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "error": null
+    },
+    {
+      "file": "tests\\test_report.py",
+      "lines": 0,
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "error": null
+    },
+    {
+      "file": "tests\\test_scanner.py",
+      "lines": 0,
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "error": null
+    }
+  ],
+  "errors": []
+}
