@@ -1,10 +1,7 @@
 venv/
-pycache/
+__pycache__/
 *.pyc
 .env
-output/
-*.json
 output.json
-requests.json
-flask.json
-django.json
+*.json
+requests_output.txt
