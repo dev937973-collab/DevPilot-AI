@@ -4,3 +4,7 @@ pycache/
 .env
 output/
 *.json
+output.json
+requests.json
+flask.json
+django.json
