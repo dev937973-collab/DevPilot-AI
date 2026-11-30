@@ -1,0 +1,312 @@
+========================================
+PROJECT REPORT
+========================================
+Files:     20
+Functions: 268
+Classes:   52
+Lines:     6403
+
+setup.py  (0 funcs, 0 classes)
+    imports: sys
+    imports: setuptools
+src\requests\__init__.py  (2 funcs, 0 classes)
+    imports: __future__
+    imports: warnings
+    imports: urllib3
+    imports: .exceptions
+    imports: urllib3.exceptions
+    imports: logging
+    imports: logging
+    imports: .
+    imports: .__version__
+    imports: .api
+    imports: .exceptions
+    imports: .models
+    imports: .sessions
+    imports: .status_codes
+    imports: charset_normalizer
+    imports: chardet
+    imports: ssl
+    imports: urllib3.contrib
+    imports: cryptography
+src\requests\__version__.py  (0 funcs, 0 classes)
+src\requests\_internal_utils.py  (2 funcs, 0 classes)
+    imports: re
+    imports: .compat
+src\requests\_types.py  (4 funcs, 8 classes)
+    imports: __future__
+    imports: collections.abc
+    imports: typing
+    imports: http.cookiejar
+    imports: typing
+    imports: typing_extensions
+    imports: .auth
+    imports: .cookies
+    imports: .models
+    imports: .structures
+src\requests\adapters.py  (20 funcs, 2 classes)
+    imports: __future__
+    imports: os.path
+    imports: socket
+    imports: typing
+    imports: warnings
+    imports: typing
+    imports: urllib3.exceptions
+    imports: urllib3.exceptions
+    imports: urllib3.exceptions
+    imports: urllib3.exceptions
+    imports: urllib3.exceptions
+    imports: urllib3.poolmanager
+    imports: urllib3.util
+    imports: urllib3.util
+    imports: urllib3.util.retry
+    imports: .auth
+    imports: .compat
+    imports: .cookies
+    imports: .exceptions
+    imports: .models
+    imports: .structures
+    imports: .utils
+    imports: ._types
+    imports: urllib3.contrib.socks
+    imports: urllib3.connectionpool
+    imports: urllib3.poolmanager
+    imports: .
+    imports: .models
+src\requests\api.py  (8 funcs, 0 classes)
+    imports: __future__
+    imports: typing
+    imports: .
+    imports: .models
+    imports: typing_extensions
+    imports: .
+src\requests\auth.py  (24 funcs, 4 classes)
+    imports: __future__
+    imports: hashlib
+    imports: os
+    imports: re
+    imports: threading
+    imports: time
+    imports: warnings
+    imports: base64
+    imports: typing
+    imports: ._internal_utils
+    imports: .compat
+    imports: .cookies
+    imports: .utils
+    imports: http.cookiejar
+    imports: typing
+    imports: .models
+src\requests\certs.py  (0 funcs, 0 classes)
+    imports: certifi
+src\requests\compat.py  (1 funcs, 0 classes)
+    imports: __future__
+    imports: importlib
+    imports: sys
+    imports: types
+    imports: typing
+    imports: urllib3
+    imports: collections
+    imports: collections.abc
+    imports: http
+    imports: http.cookies
+    imports: io
+    imports: urllib.parse
+    imports: urllib.request
+    imports: chardet
+    imports: simplejson
+    imports: simplejson
+    imports: json
+    imports: json
+src\requests\cookies.py  (52 funcs, 4 classes)
+    imports: __future__
+    imports: calendar
+    imports: copy
+    imports: time
+    imports: collections.abc
+    imports: http.cookiejar
+    imports: typing
+    imports: ._internal_utils
+    imports: ._types
+    imports: .compat
+    imports: threading
+    imports: _typeshed
+    imports: .models
+src\requests\exceptions.py  (3 funcs, 25 classes)
+    imports: __future__
+    imports: typing
+    imports: urllib3.exceptions
+    imports: .compat
+    imports: .models
+src\requests\help.py  (3 funcs, 0 classes)
+    imports: json
+    imports: platform
+    imports: ssl
+    imports: sys
+    imports: typing
+    imports: idna
+    imports: urllib3
+    imports: .
+    imports: charset_normalizer
+    imports: chardet
+    imports: urllib3.contrib
+    imports: cryptography
+    imports: OpenSSL
+src\requests\hooks.py  (2 funcs, 0 classes)
+    imports: __future__
+    imports: collections.abc
+    imports: typing
+    imports: .
+    imports: .models
+src\requests\models.py  (52 funcs, 5 classes)
+    imports: __future__
+    imports: datetime
+    imports: encodings.idna
+    imports: collections.abc
+    imports: io
+    imports: typing
+    imports: urllib3.exceptions
+    imports: urllib3.fields
+    imports: urllib3.filepost
+    imports: urllib3.util
+    imports: .
+    imports: ._internal_utils
+    imports: .auth
+    imports: .compat
+    imports: .compat
+    imports: .cookies
+    imports: .exceptions
+    imports: .exceptions
+    imports: .exceptions
+    imports: .hooks
+    imports: .status_codes
+    imports: .structures
+    imports: .utils
+    imports: http.cookiejar
+    imports: typing_extensions
+    imports: .adapters
+    imports: .cookies
+    imports: idna
+src\requests\packages.py  (0 funcs, 0 classes)
+    imports: sys
+    imports: .compat
+src\requests\sessions.py  (29 funcs, 2 classes)
+    imports: __future__
+    imports: os
+    imports: sys
+    imports: time
+    imports: collections
+    imports: collections.abc
+    imports: datetime
+    imports: typing
+    imports: ._internal_utils
+    imports: ._types
+    imports: .adapters
+    imports: .auth
+    imports: .compat
+    imports: .cookies
+    imports: .exceptions
+    imports: .hooks
+    imports: .models
+    imports: .status_codes
+    imports: .structures
+    imports: .utils
+    imports: http.cookiejar
+    imports: typing_extensions
+    imports: .
+    imports: .adapters
+src\requests\status_codes.py  (2 funcs, 0 classes)
+    imports: .structures
+src\requests\structures.py  (17 funcs, 2 classes)
+    imports: __future__
+    imports: collections
+    imports: collections.abc
+    imports: typing
+    imports: .compat
+src\requests\utils.py  (47 funcs, 0 classes)
+    imports: __future__
+    imports: codecs
+    imports: contextlib
+    imports: io
+    imports: os
+    imports: re
+    imports: socket
+    imports: struct
+    imports: sys
+    imports: tempfile
+    imports: warnings
+    imports: zipfile
+    imports: collections
+    imports: collections.abc
+    imports: typing
+    imports: urllib3.util
+    imports: .
+    imports: .__version__
+    imports: ._internal_utils
+    imports: ._types
+    imports: .compat
+    imports: .compat
+    imports: .cookies
+    imports: .exceptions
+    imports: .structures
+    imports: http.cookiejar
+    imports: io
+    imports: .
+    imports: .models
+    imports: netrc
+    imports: winreg
+
+Dependencies:
+setup.py
+    external: setuptools, sys
+src\requests\__init__.py
+    local:    src\requests\__version__.py, src\requests\api.py, src\requests\exceptions.py, src\requests\models.py, src\requests\packages.py, src\requests\sessions.py, src\requests\status_codes.py, src\requests\utils.py
+    external: __future__, chardet, charset_normalizer, cryptography, logging, ssl, urllib3, warnings
+src\requests\_internal_utils.py
+    local:    src\requests\compat.py
+    external: re
+src\requests\_types.py
+    local:    src\requests\auth.py, src\requests\cookies.py, src\requests\models.py, src\requests\structures.py
+    external: __future__, collections, http, typing, typing_extensions
+src\requests\adapters.py
+    local:    src\requests\__init__.py, src\requests\_types.py, src\requests\auth.py, src\requests\compat.py, src\requests\cookies.py, src\requests\exceptions.py, src\requests\models.py, src\requests\structures.py, src\requests\utils.py
+    external: __future__, os, socket, typing, urllib3, warnings
+src\requests\api.py
+    local:    src\requests\__init__.py, src\requests\_types.py, src\requests\models.py, src\requests\sessions.py
+    external: __future__, typing, typing_extensions
+src\requests\auth.py
+    local:    src\requests\_internal_utils.py, src\requests\compat.py, src\requests\cookies.py, src\requests\models.py, src\requests\utils.py
+    external: __future__, base64, hashlib, http, os, re, threading, time, typing, warnings
+src\requests\certs.py
+    external: certifi
+src\requests\compat.py
+    external: __future__, chardet, collections, http, importlib, io, json, simplejson, sys, types, typing, urllib, urllib3
+src\requests\cookies.py
+    local:    src\requests\_internal_utils.py, src\requests\_types.py, src\requests\compat.py, src\requests\models.py
+    external: __future__, _typeshed, calendar, collections, copy, http, threading, time, typing
+src\requests\exceptions.py
+    local:    src\requests\compat.py, src\requests\models.py
+    external: __future__, typing, urllib3
+src\requests\help.py
+    local:    src\requests\__init__.py, src\requests\__version__.py
+    external: OpenSSL, chardet, charset_normalizer, cryptography, idna, json, platform, ssl, sys, typing, urllib3
+src\requests\hooks.py
+    local:    src\requests\__init__.py, src\requests\_types.py, src\requests\models.py
+    external: __future__, collections, typing
+src\requests\models.py
+    local:    src\requests\__init__.py, src\requests\_internal_utils.py, src\requests\_types.py, src\requests\adapters.py, src\requests\auth.py, src\requests\compat.py, src\requests\cookies.py, src\requests\exceptions.py, src\requests\hooks.py, src\requests\status_codes.py, src\requests\structures.py, src\requests\utils.py
+    external: __future__, collections, datetime, encodings, http, idna, io, typing, typing_extensions, urllib3
+src\requests\packages.py
+    local:    src\requests\compat.py
+    external: sys
+src\requests\sessions.py
+    local:    src\requests\__init__.py, src\requests\_internal_utils.py, src\requests\_types.py, src\requests\adapters.py, src\requests\auth.py, src\requests\compat.py, src\requests\cookies.py, src\requests\exceptions.py, src\requests\hooks.py, src\requests\models.py, src\requests\status_codes.py, src\requests\structures.py, src\requests\utils.py
+    external: __future__, collections, datetime, http, os, sys, time, typing, typing_extensions
+src\requests\status_codes.py
+    local:    src\requests\structures.py
+src\requests\structures.py
+    local:    src\requests\compat.py
+    external: __future__, collections, typing
+src\requests\utils.py
+    local:    src\requests\__init__.py, src\requests\__version__.py, src\requests\_internal_utils.py, src\requests\_types.py, src\requests\certs.py, src\requests\compat.py, src\requests\cookies.py, src\requests\exceptions.py, src\requests\models.py, src\requests\structures.py
+    external: __future__, codecs, collections, contextlib, http, io, netrc, os, re, socket, struct, sys, tempfile, typing, urllib3, warnings, winreg, zipfile

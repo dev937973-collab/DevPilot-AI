@@ -54,3 +54,12 @@ def test_relative_import(tmp_path):
     result = analyze_file(f, tmp_path)
 
     assert result["imports"] == [".user"]
+    
+def test_from_import_names(tmp_path):
+    f = tmp_path / "mod.py"
+    f.write_text("from . import sessions, utils\n")
+    result = analyze_file(f, tmp_path)
+
+    assert result["from_imports"] == [
+        {"module": ".", "names": ["sessions", "utils"]}
+    ]

@@ -1,4 +1,7 @@
 from pathlib import Path
+import sys
+
+STDLIB = set(sys.stdlib_module_names)  # Python 3.10+
 
 
 def file_to_module_parts(file):
@@ -25,10 +28,15 @@ def build_module_map(analyses):
             module_map.setdefault(".".join(parts[1:]), a["file"])
 
     return module_map
+def join_import(module, name):
+    """('.', 'sessions') -> '.sessions', ('utils', 'helpers') -> 'utils.helpers'"""
+    if module.endswith("."):
+        return module + name
+    return module + "." + name
 
 
 def resolve_import(imp, current_file, module_map):
-    """Import ko local file se match karo. Nahi mila to None (external)."""
+    """Match the import to a local file. If not found, set to None (external).."""
     level = len(imp) - len(imp.lstrip("."))
     name = imp[level:]
     name_parts = name.split(".") if name else []
@@ -43,7 +51,7 @@ def resolve_import(imp, current_file, module_map):
         key = ".".join(base + name_parts)
         return module_map.get(key)
 
-    # Absolute import: poora naam, phir chhota karte jao
+    # Absolute import: full name, then  keep making it smaller
     # (import a.b.c -> a.b.c, a.b, a)
     for i in range(len(name_parts), 0, -1):
         key = ".".join(name_parts[:i])
@@ -53,22 +61,38 @@ def resolve_import(imp, current_file, module_map):
 
 
 def build_dependencies(analyses):
-    """Har file ke liye local aur external dependencies."""
+    """Local and external dependencies for each file."""
     module_map = build_module_map(analyses)
     result = {}
 
     for a in analyses:
-        local, external = set(), set()
+        local, external, stdlib = set(), set(), set()
         for imp in a["imports"]:
             target = resolve_import(imp, a["file"], module_map)
             if target is None:
                 if not imp.startswith("."):
-                    external.add(imp.split(".")[0])
+                    top = imp.split(".")[0]
+                    if top in STDLIB:
+                        stdlib.add(top)
+                    else:
+                        external.add(top)
             elif target != a["file"]:
                 local.add(target)
+     # from x import y: y maybe submodule or function, so resolve it to a file if possible
+        for fi in a.get("from_imports", []):
+            for name in fi["names"]:
+                if name == "*":
+                    continue
+                target = resolve_import(
+                    join_import(fi["module"], name), a["file"], module_map
+                )
+                if target and target != a["file"]:
+                    local.add(target)
         result[a["file"]] = {
             "local": sorted(local),
             "external": sorted(external),
+            "stdlib": sorted(stdlib),
+            
         }
     return result
 
@@ -83,3 +107,5 @@ def print_dependencies(deps):
             print("    local:    " + ", ".join(d["local"]))
         if d["external"]:
             print("    external: " + ", ".join(d["external"]))
+        if d["stdlib"]:
+            print("    stdlib:   " + ", ".join(d["stdlib"]))

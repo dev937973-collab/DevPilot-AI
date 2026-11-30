@@ -11,6 +11,7 @@ def analyze_file(file_path, root):
         "functions": [],
         "classes": [],
         "imports": [],
+        "from_imports": [],
         "error": None,
     }
 
@@ -37,7 +38,11 @@ def analyze_file(file_path, root):
             for alias in node.names:
                 result["imports"].append(alias.name)
         elif isinstance(node, ast.ImportFrom):
-            module = node.module or ""
-            result["imports"].append("." * node.level + module)
+            module = "." * node.level + (node.module or "")
+            result["imports"].append(module)
+            result["from_imports"].append({
+                "module": module,
+                "names": [alias.name for alias in node.names],
+            })
 
     return result 
