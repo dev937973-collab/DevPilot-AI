@@ -22,6 +22,8 @@ def main():
     parser.add_argument("--used-by", help="kaun is file ko import karta hai (path do)")
     parser.add_argument("--impact", help="is file ke badalne se kaun affect hoga")
     parser.add_argument("--graph-json", help="graph ko JSON file mein save karo")
+    parser.add_argument("--keep-init", action="store_true",
+                        help="keep edges to a package's own __init__.py in the graph")
     args = parser.parse_args()
 
     root = Path(args.path).resolve()
@@ -44,7 +46,7 @@ def main():
         print_dependencies(build_dependencies(analyses))
 
     if args.graph or args.used_by or args.impact or args.graph_json:
-        g = build_graph(build_dependencies(analyses))
+        g = build_graph(build_dependencies(analyses), keep_init_edges=args.keep_init)
 
         if args.graph:
             print_graph_report(g)
